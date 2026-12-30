@@ -1,8 +1,5 @@
 <p align="center" class="logo-section">
-<img src="https://assets.halit.org/api/public/dl/-09U0mC7?inline=true" height="80" width="80" alt="Sosyal Halisaha Downloader logo"/>
-</br>
-
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=Sosyal+Halisaha+Downloader">
+<img src="assets/readme-banner.webp" width="100%" alt="Sosyal Halısaha Downloader: save your own football match videos"/>
 
 <p align="center">
 Unofficial, self-hosted Node.js web app (Express, EJS) for saving your own football match recordings (halı saha maç videoları) from sosyalhalisaha.com match pages. Not affiliated with Sosyal Halısaha.<br>

@@ -1,19 +1,26 @@
 ---
-title: "Axios Nedir? Node.js ile HTTP İsteği Örnekleri"
+title: "Axios Nedir, Nasıl Kullanılır? Kod Örnekleri"
 titleTemplate: false
-description: "Axios nedir, nasıl kullanılır? Node.js'te GET isteği, axios.create ile ortak ayarlar, zaman aşımı, hata mesajları ve fetch farkı, gerçek proje örnekleriyle."
-headline: "Axios ile HTTP isteği atmak: örnekler ve hata yönetimi"
+description: "Axios nedir, ne işe yarar? Adresi gir, axios ve fetch kodunu hazır al. GET ve POST örnekleri, React kullanımı, hata mesajları ve güvenlik uyarısı."
+headline: "Axios nedir? İsteğini gir, kodunu al"
 date: "2026-11-28"
+updated: "2027-01-02"
 keyword: "axios nedir"
 lang: "tr"
-faq: [{"q": "Axios ne işe yarar?", "a": "Bir adrese HTTP isteği gönderip cevabı almaya yarar: bir web sayfasının HTML'ini indirmek, bir API'den JSON veri çekmek ya da bir forma veri göndermek gibi."}, {"q": "Axios mu fetch mi?", "a": "Node.js 18 ve sonrasında fetch yerleşik geliyor, ek paket gerekmiyor. Axios ise zaman aşımı, ortak ayarlar ve 4xx/5xx cevaplarını hata sayma gibi kolaylıklar sunuyor. Küçük işler için fetch, ayarı çok olan istemciler için axios rahat."}, {"q": "Axios timeout of ms exceeded hatası ne demek?", "a": "İstek, ayarladığın süre içinde tamamlanmadı ve axios onu iptal etti. Hata kodu ECONNABORTED olur. Sunucu yavaşsa süreyi artır, adres yanlışsa adresi düzelt."}]
+faq: [{"q": "Axios ne işe yarar?", "a": "Bir adrese HTTP isteği gönderip cevabı almaya yarar: bir web sayfasının HTML'ini indirmek, bir API'den JSON veri çekmek ya da bir forma veri göndermek gibi."}, {"q": "Axios mu fetch mi?", "a": "Node.js 18 ve sonrasında fetch yerleşik geliyor, ek paket gerekmiyor. Axios ise zaman aşımı, ortak ayarlar ve 4xx/5xx cevaplarını hata sayma gibi kolaylıklar sunuyor. Küçük işler için fetch, ayarı çok olan istemciler için axios rahat."}, {"q": "Axios timeout of ms exceeded hatası ne demek?", "a": "İstek, ayarladığın süre içinde tamamlanmadı ve axios onu iptal etti. Hata kodu ECONNABORTED olur. Sunucu yavaşsa süreyi artır, adres yanlışsa adresi düzelt."}, {"q": "Axios güvenli mi?", "a": "Güncel sürümü kullanıyorsan evet. 31 Mart 2026'da npm'e zararlı iki sürüm yüklendi: 1.14.1 ve 0.30.4. Yaklaşık üç saat sonra kaldırıldılar. Kilit dosyanda bu sürümler ya da plain-crypto-js varsa o bilgisayardaki bütün şifre ve anahtarları değiştir."}, {"q": "Axios haber sitesiyle aynı şey mi?", "a": "Hayır. Axios adında bir Amerikan haber sitesi de var. Bu yazı aynı adı taşıyan JavaScript kütüphanesini anlatıyor."}]
 ---
 
-# Axios ile HTTP isteği atmak: örnekler ve hata yönetimi
+# Axios nedir? İsteğini gir, kodunu al
 
-<p class="post-meta">Yazan <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 Kasım 2026</time></p>
+<p class="post-meta">Yazan <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 Kasım 2026</time>, güncelleme <time datetime="2027-01-02">2 Ocak 2027</time></p>
 
-<p class="lead">Axios, JavaScript'te HTTP isteği atmak için kullanılan en bilinen kütüphanelerden biri. Hem tarayıcıda hem Node.js'te çalışır, Promise döndürür ve hata yönetimini kolaylaştırır. Sosyal Halisaha Downloader da maç sayfasını axios ile ister. Bu yazıda axios'u o kod üzerinden ve kendi denediğimiz örneklerle anlatıyoruz.</p>
+<p class="lead">Axios, JavaScript ile bir sunucudan veri istemeye ve sunucuya veri göndermeye yarayan ücretsiz bir kütüphane. Hem tarayıcıda hem Node.js'te çalışır. Örneğin bir hava durumu sayfası, sıcaklığı sunucudan axios ile isteyip ekrana yazabilir.</p>
+
+Aşağıya kendi adresini gir. Araç aynı isteği iki biçimde yazar: axios ile ve JavaScript'in kendi `fetch` komutuyla. Girdiklerin bu sayfadan çıkmaz, istek de gönderilmez.
+
+<AxiosKodu />
+
+Kodda `token` geçiyorsa onu kendin tanımlarsın. Aracın ürettiği kodu axios 1.21.1 ile bir test sunucusunda çalıştırdık: sekiz denemenin hepsinde iki kod da sunucuya aynı isteği gönderdi.
 
 ## Kurulum
 
@@ -21,7 +28,7 @@ faq: [{"q": "Axios ne işe yarar?", "a": "Bir adrese HTTP isteği gönderip ceva
 npm install axios
 ```
 
-Bu projede `package.json` içinde `axios` 1.21.1 sürümüyle kilitli.
+2 Ocak 2027'de son sürüm 1.23.0. Bu projedeki kilit dosyasında 1.21.1 var, örnekleri onunla denedik.
 
 ## En basit istek
 
@@ -107,6 +114,38 @@ await axios.post('https://api.example.com/items', { name: 'Top' });
 await axios.get(url, { headers: { Authorization: 'Bearer ...' } });
 ```
 
+## React'te axios
+
+Veriyi bileşen açılınca iste, bileşen kapanınca isteği iptal et:
+
+```jsx
+import { useEffect, useState } from 'react';
+import axios from 'axios';
+
+export default function Urunler() {
+  const [urunler, setUrunler] = useState([]);
+  const [hata, setHata] = useState('');
+
+  useEffect(() => {
+    const iptal = new AbortController();
+    axios
+      .get('https://api.example.com/urunler', { signal: iptal.signal })
+      .then((cevap) => setUrunler(cevap.data))
+      .catch((e) => {
+        if (!axios.isCancel(e)) setHata(e.message);
+      });
+    return () => iptal.abort();
+  }, []);
+
+  if (hata) return <p>Veri alınamadı: {hata}</p>;
+  return <ul>{urunler.map((u) => <li key={u.id}>{u.ad}</li>)}</ul>;
+}
+```
+
+`axios.isCancel` satırı önemli. O olmazsa sayfadan çıkan kullanıcı için de hata yazarsın.
+
+Tarayıcıda `Network Error` görüyorsan çoğu zaman sebep CORS'tur: sunucu, senin sitenden gelen isteğe izin vermiyordur. Bunu axios ayarıyla çözemezsin, izni sunucu verir.
+
 ## Axios mu, fetch mi?
 
 Node.js 18'den beri `fetch` yerleşik. Ek paket kurmadan basit istekler için yeterli. Axios'un sağladıkları:
@@ -117,6 +156,20 @@ Node.js 18'den beri `fetch` yerleşik. Ek paket kurmadan basit istekler için ye
 - İstek ve cevap için araya giren fonksiyonlar (interceptor) tanımlanabilir.
 
 Bu projede axios kullanılmasının pratik sebebi ilk ikisi: 60 saniyelik zaman aşımı ve hatanın tek bir `catch` bloğunda toplanması.
+
+## Güvenlik: kilit dosyana bir kez bak
+
+31 Mart 2026'da axios'u yayımlayan hesap ele geçirildi ve npm'e iki zararlı sürüm yüklendi: **1.14.1** ve **0.30.4**. İkisi de kurulum sırasında bilgisayara uzaktan erişim sağlayan bir program indiriyordu. Yaklaşık üç saat sonra kaldırıldılar. Ayrıntılar [projenin kendi raporunda](https://github.com/axios/axios/issues/10636).
+
+Eski bir projen varsa klasöründe şunu çalıştır:
+
+```bash
+grep -E "axios[@/-]+(1\.14\.1|0\.30\.4)|plain-crypto-js" package-lock.json yarn.lock
+```
+
+Hiçbir şey yazmazsa sorun yok. Bir satır çıkarsa o bilgisayardaki şifreleri ve API anahtarlarını değiştir, raporda yazan adımları uygula.
+
+Sonraki aylarda axios'ta başka açıklar da kapatıldı, bu yüzden sürümünü güncel tut: `npm install axios@latest`.
 
 ## Dikkat
 
@@ -135,6 +188,14 @@ Node.js 18 ve sonrasında fetch yerleşik geliyor, ek paket gerekmiyor. Axios is
 ### Axios timeout of ms exceeded hatası ne demek?
 
 İstek, ayarladığın süre içinde tamamlanmadı ve axios onu iptal etti. Hata kodu ECONNABORTED olur. Sunucu yavaşsa süreyi artır, adres yanlışsa adresi düzelt.
+
+### Axios güvenli mi?
+
+Güncel sürümü kullanıyorsan evet. 31 Mart 2026'da npm'e zararlı iki sürüm yüklendi: 1.14.1 ve 0.30.4. Yaklaşık üç saat sonra kaldırıldılar. Kilit dosyanda bu sürümler ya da plain-crypto-js varsa o bilgisayardaki bütün şifre ve anahtarları değiştir.
+
+### Axios haber sitesiyle aynı şey mi?
+
+Hayır. Axios adında bir Amerikan haber sitesi de var. Bu yazı aynı adı taşıyan JavaScript kütüphanesini anlatıyor.
 
 ## İlgili yazılar
 

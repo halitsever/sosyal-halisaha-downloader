@@ -52,9 +52,9 @@ MP4 nedir, ne demek? MP4'ün bir kap biçimi olduğunu, içindeki H.264 ve AAC'y
 
 Node.js nedir, ne işe yarar? V8, npm, LTS sürümleri ve olay döngüsü; küçük bir Express uygulaması üzerinden Node.js'in kurulup çalıştırılmasını anlatıyoruz.
 
-## [Axios ile HTTP isteği atmak: örnekler ve hata yönetimi](/blog/axios-nedir)
+## [Axios nedir? İsteğini gir, kodunu al](/blog/axios-nedir)
 
-Axios nedir, nasıl kullanılır? Node.js'te GET isteği, axios.create ile ortak ayarlar, zaman aşımı, hata mesajları ve fetch farkı, gerçek proje örnekleriyle.
+Axios nedir, ne işe yarar? Adresi gir, axios ve fetch kodunu hazır al. GET ve POST örnekleri, React kullanımı, hata mesajları ve güvenlik uyarısı.
 
 ## [Bilgisayar ağlarında port: numaralar, aralıklar ve dolu port hatası](/blog/port-nedir)
 

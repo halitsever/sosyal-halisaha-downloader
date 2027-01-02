@@ -120,6 +120,6 @@ Node.js ile birlikte gelen paket yöneticisi. Başkalarının yazdığı kütüp
 ## İlgili yazılar
 
 - [TypeScript: türleri olan JavaScript, ve Node.js'in onu doğrudan çalıştırması](/blog/typescript-nedir)
-- [Axios ile HTTP isteği atmak: örnekler ve hata yönetimi](/blog/axios-nedir)
+- [Axios nedir? İsteğini gir, kodunu al](/blog/axios-nedir)
 - [PM2 ile Node.js uygulamasını sunucuda sürekli çalıştırmak](/blog/nodejs-uygulamasi-sunucuda-calistirma)
 - [Tüm yazılar](/blog/)

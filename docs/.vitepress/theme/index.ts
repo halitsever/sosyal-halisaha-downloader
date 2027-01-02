@@ -8,6 +8,7 @@ import '@fontsource/barlow-condensed/500.css'
 import '@fontsource/barlow-condensed/600.css'
 import '@fontsource/barlow-condensed/700.css'
 import './custom.css'
+import AxiosKodu from './AxiosKodu.vue'
 import Landing from './Landing.vue'
 import PitchFooter from './PitchFooter.vue'
 
@@ -19,6 +20,7 @@ export default {
       'doc-after': () => h(PitchFooter, { compact: true }),
     }),
   enhanceApp({ app }) {
+    app.component('AxiosKodu', AxiosKodu)
     app.component('Landing', Landing)
   },
 } satisfies Theme

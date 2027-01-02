@@ -124,6 +124,6 @@ ts-node 10.9.2, TypeScript 7 ile çalışmıyor ve fileExists hatası veriyor. B
 ## İlgili yazılar
 
 - [Node.js: JavaScript'i tarayıcı dışında çalıştıran ortam](/blog/node-js-nedir)
-- [Axios ile HTTP isteği atmak: örnekler ve hata yönetimi](/blog/axios-nedir)
+- [Axios nedir? İsteğini gir, kodunu al](/blog/axios-nedir)
 - [EJS ile Express uygulamasına basit bir arayüz yazmak](/blog/ejs-sablon)
 - [Tüm yazılar](/blog/)
